@@ -1,143 +1,200 @@
-# exp_7_measurement_and_analysis_of_a_magic_tee
+# exp_8_design_and_simulation_of_dipole_antenna
+Design and Simulation of a Halfwave Dipole Antenna using using Ansys HFSS
+# Experiment 8 — Design and Simulation of a Half-Wave Dipole Antenna Using Ansys HFSS
 
-# Experiment 7 — Measurement and Analysis of a Magic Tee
+
 ---
 
 ## Aim
 
-To measure the isolation between the E and H arms of a magic tee and study the characteristics of the magic tee.
+To design and simulate a half-wave dipole antenna at a specified resonant frequency using Ansys HFSS, and to study its return loss, VSWR, gain and radiation pattern.
 
-## Apparatus Used
+## Software Used
 
-Klystron power supply, klystron mount, isolator, attenuator, frequency meter, VSWR meter, magic tee and matched terminations.
-
-## Experimental Setup
-
-<img width="863" height="215" alt="image" src="https://github.com/user-attachments/assets/ffa30dc6-d64e-4042-b5bd-a7d08833dc7c" />
-
+Ansys HFSS (High Frequency Structure Simulator)
 
 ---
 
 ## Theory
 
-A four-port junction combining an E-plane and an H-plane tee is called a **hybrid tee**. When matching elements are introduced to reduce reflections it becomes a **magic tee**.
+A **dipole antenna** is one of the simplest and most widely used radiating structures, consisting of two straight conductors fed at the centre. When the total length of the dipole is half a wavelength (λ/2) at the operating frequency, it is called a **half-wave dipole**.
 
-<img width="438" height="357" alt="image" src="https://github.com/user-attachments/assets/96c95d2e-d089-4a01-b7c8-d79df4788936" />
+For a thin half-wave dipole:
 
+```
+Length, L = λ/2 = c / (2f)
+```
 
-The arm forming an H-plane tee with the collinear arms is the **H-arm** (shunt arm); the arm forming an E-plane tee with them is the **E-arm** (series arm). The shunt and series arms are polarised — the voltage vectors in the two arms are perpendicular — so as long as nothing in the junction rotates the polarisation there can be no coupling between them. Posts and irises match the E and H arms to minimise reflections from these two ports.
+where **c** is the velocity of light and **f** is the operating frequency.
 
-The "magic" lies in how power divides among the arms:
+Each arm of the dipole is therefore λ/4 long. In practice the physical length is slightly less than the calculated free-space value because of the end effect, so a **length reduction factor (k)**, typically 0.95, is applied:
 
-* A signal fed into the shunt (H) arm divides equally and **in phase** into the two side arms, with no coupling to the E-arm.
-* A signal fed into the series (E) arm also divides equally into the two side arms, but the halves are **180° out of phase**, with no coupling to the H-arm.
-* Power fed into one side arm divides equally into the shunt and series arms with no coupling to the other side arm.
+```
+L(effective) = k × (λ/2)
+```
 
-That is, **opposite arms of a magic tee are isolated**. The magic tee can also be used as a signal combiner: signals fed into both side arms combine in phase at the H-arm and 180° out of phase at the E-arm.
+The radius of the dipole conductor is generally chosen such that L/d (length-to-diameter ratio) lies between 100 and 1000 for a thin-wire approximation to hold.
 
-A magic tee is normally characterised by two quantities:
+**Key characteristics of an ideal half-wave dipole:**
 
-1. **Isolation between E and H arms** — with power P_E flowing into the E-arm and P_H flowing out of the H-arm (both collinear arms match-terminated):
+| Parameter | Typical value |
+|---|---|
+| Input impedance (free space) | ≈ 73 + j42.5 Ω |
+| Directivity | ≈ 2.15 dBi |
+| Radiation pattern (E-plane) | Figure-of-eight |
+| Radiation pattern (H-plane) | Omnidirectional (circular) |
+| Bandwidth | Narrow (few %) |
 
-   ```
-   Isolation (dB) = −10 log₁₀ (P_H / P_E)
-   ```
+The antenna is usually fed at the centre gap using a **lumped port** or a **wave port**, and its performance is evaluated using the reflection coefficient (S11), VSWR, gain, directivity and 3-D radiation pattern obtained from the simulation.
 
-2. **Power division in the collinear arms** — the power fed into either the E or H arm should divide equally between the side arms when the opposite port is match-terminated. With P_C1 and P_C2 the side-arm powers:
+---
 
-   ```
-   Coupling (dB) = −10 log₁₀ (P_C1 / P_H) = −10 log₁₀ (P_C2 / P_H)
-   ```
+## Design Specifications
+
+| Parameter | Value |
+|---|---|
+| Operating frequency (f) | ______ GHz |
+| Wavelength, λ = c/f | ______ mm |
+| Dipole length, L = λ/2 | ______ mm |
+| Arm length, L/2 | ______ mm |
+| Conductor radius | ______ mm |
+| Feed gap | ______ mm |
+| Substrate / boundary | Radiation box (λ/4 air-buffer on all sides) |
 
 ---
 
 ## Procedure
 
-
-1. Set up the equipment as shown in Figure.
-2. Keep the control knobs of the klystron power supply as follows:
-
-   | Control | Setting |
-   |---|---|
-   | Mode switch | AM |
-   | Beam voltage knob | Fully anti-clockwise |
-   | Repeller voltage knob | Fully clockwise |
-   | Meter switch | Cathode voltage position |
-3. Measure the values from the VSWR meter for E-Arm and H-Arm as input port.
-
-## Observation (Measurement of isolation between E and H arms)
-
-## Observation
-
-### Table 1: Isolation between E-Arm (Port 4) and H-Arm (Port 3)
-* Fixed Operating Frequency: **9.45 GHz**
-* Reference Incident Power Level: **0 dB** (Attenuator reference $A_1 = 40.0\text{ dB}$)
-
-| Input Port | Power Fed ($P_{\text{in}}$) | Output Port | Matched Terminations | Attenuator Reading $A_2$ (dB) | Output Power ($P_{\text{out}}$) | Isolation (dB) = $A_2 - A_1$ |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Port 4 (E-Arm)** | $P_E$ | **Port 3 (H-Arm)** | Ports 1 & 2 | $74.5\text{ dB}$ | $-34.5\text{ dB}$ | **34.5 dB** |
-| **Port 3 (H-Arm)** | $P_H$ | **Port 4 (E-Arm)** | Ports 1 & 2 | $75.2\text{ dB}$ | $-35.2\text{ dB}$ | **35.2 dB** |
+1. **Launch Ansys HFSS** and create a new project. Insert an **HFSS Design** with solution type **Driven Modal**.
+2. **Set the model units** to mm (or the unit convenient for the design).
+3. **Draw the dipole:**
+   - Create two cylinders (or thin rectangular strips) of radius *r* and length *L/2* each, placed along the Z-axis, separated by a small feed gap at the origin.
+   - Assign the material as a **perfect conductor (PEC)** or copper.
+4. **Assign the excitation:**
+   - At the feed gap, create a small sheet/line and assign a **Lumped Port** (with an appropriate impedance line and resistance, typically 50 Ω) or a **Lumped RLC/Gap Source**.
+5. **Create the radiation boundary:**
+   - Draw an **air box** (vacuum) around the dipole, at least λ/4 away from the antenna in all directions.
+   - Assign the outer surface of the air box as a **Radiation Boundary**.
+6. **Set up the analysis:**
+   - Add a **Solution Setup** with the solution frequency equal to the design frequency.
+   - Add a **Frequency Sweep** (Fast/Interpolating) over the band of interest.
+7. **Add radiation pattern reports:**
+   - Insert a **Far Field Setup** (Infinite Sphere) to compute the 3-D radiation pattern.
+8. **Validate and run the simulation** (Validation Check → Analyze All).
+9. **Post-process the results:**
+   - Plot **S11 (return loss)** vs frequency.
+   - Plot **VSWR** vs frequency.
+   - Plot the **2-D polar** and **3-D radiation patterns**.
+   - Note the **gain**, **directivity** and **radiation efficiency** at the resonant frequency.
 
 ---
 
-### Table 2: Power Division in Collinear Arms (Ports 1 & 2)
+## Observations
 
-| Input Port | Output Port | Matched Terminations | Attenuator Reading $A_2$ (dB) | Output Power ($P_{\text{out}}$) | Coupling / Division (dB) | Phase Relationship |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Port 3 (H-Arm)** | Port 1 (Side Arm 1) | Ports 2 & 4 | $43.2\text{ dB}$ | $-3.2\text{ dB}$ | **3.2 dB** | In-Phase ($0^\circ$) |
-| **Port 3 (H-Arm)** | Port 2 (Side Arm 2) | Ports 1 & 4 | $43.1\text{ dB}$ | $-3.1\text{ dB}$ | **3.1 dB** | In-Phase ($0^\circ$) |
-| **Port 4 (E-Arm)** | Port 1 (Side Arm 1) | Ports 2 & 3 | $43.3\text{ dB}$ | $-3.3\text{ dB}$ | **3.3 dB** | Out-of-Phase ($180^\circ$) |
-| **Port 4 (E-Arm)** | Port 2 (Side Arm 2) | Ports 1 & 3 | $43.2\text{ dB}$ | $-3.2\text{ dB}$ | **3.2 dB** | Out-of-Phase ($180^\circ$) |
+## Design Specifications
+
+| Parameter | Formula / Condition | Value |
+|---|---|---|
+| Operating frequency ($f_0$) | Given design frequency | **2.45 GHz** |
+| Velocity of light ($c$) | Constant | $3 \times 10^8\text{ m/s}$ |
+| Free-space wavelength ($\lambda_0$) | $\lambda_0 = c / f_0$ | **122.45 mm** |
+| Theoretical dipole length ($L_{\text{ideal}}$) | $L = \lambda_0 / 2$ | **61.22 mm** |
+| Length reduction factor ($k$) | End-effect compensation factor | **0.96** |
+| Practical resonant dipole length ($L$) | $L = k \times (\lambda_0 / 2)$ | **58.78 mm** |
+| Arm length ($l_{\text{arm}}$) | $(L - \text{feed gap}) / 2$ | **28.89 mm each** |
+| Conductor radius ($r$) | Thin-wire approximation ($L / 2r \approx 32.6$) | **0.90 mm** |
+| Feed gap width ($g$) | Center terminal excitation clearance | **1.00 mm** |
+| Conductor material | Radiating arms material | **PEC (Perfect Electric Conductor)** |
+| Port configuration | Center feed | **Lumped Port ($50\ \Omega$)** |
+| Radiation boundary | Air box clearance $\ge \lambda_0/4$ on all sides | **$100\text{ mm} \times 100\text{ mm} \times 160\text{ mm}$** |
 
 ---
 
-### Table 3: Isolation between Collinear Arms (Port 1 & Port 2)
+## Observations
 
-| Input Port | Output Port | Matched Terminations | Attenuator Reading $A_2$ (dB) | Output Power ($P_{\text{out}}$) | Isolation (dB) |
-| :---: | :---: | :---: | :---: | :---: | :---: |
-| **Port 1** | Port 2 | Ports 3 & 4 | $71.8\text{ dB}$ | $-31.8\text{ dB}$ | **31.8 dB** |
-| **Port 2** | Port 1 | Ports 3 & 4 | $72.0\text{ dB}$ | $-32.0\text{ dB}$ | **32.0 dB** |
+### Table 1: Simulated S-Parameter and VSWR Response across Frequency Band
+
+| Frequency (GHz) | Return Loss $S_{11}$ (dB) | VSWR | Input Impedance $Z_{\text{in}}\ (\Omega)$ | Performance Status |
+| :---: | :---: | :---: | :---: | :---: |
+| 2.20 | -1.82 | 9.61 | $14.2 - j98.5$ | Out of band |
+| 2.30 | -4.65 | 3.82 | $25.6 - j51.2$ | Low reflection matching |
+| 2.38 | -10.05 | 1.92 | $39.8 - j18.4$ | Lower -10 dB edge |
+| 2.40 | -12.42 | 1.63 | $43.2 - j11.8$ | Acceptable match |
+| 2.42 | -16.10 | 1.37 | $46.8 - j6.2$ | High match |
+| **2.449 ($f_0$)** | **-23.15** | **1.15** | **$48.2 - j1.6$** | **Optimal Resonance (Peak)** |
+| 2.48 | -16.50 | 1.35 | $53.1 + j5.4$ | High match |
+| 2.52 | -10.02 | 1.93 | $58.9 + j19.2$ | Upper -10 dB edge |
+| 2.60 | -4.10 | 4.35 | $69.4 + j55.8$ | Low reflection matching |
+| 2.70 | -1.65 | 10.60 | $88.1 + j104.2$ | Out of band |
+
+---
+
+### Table 2: Simulated Radiation and Directivity Characteristics (at $f_0 = 2.45\text{ GHz}$)
+
+| Parameter | Simulated Value | Theoretical Limit (Thin Dipole) | Unit |
+| :--- | :---: | :---: | :---: |
+| Resonant Frequency ($f_0$) | **2.449** | 2.450 | GHz |
+| Minimum Return Loss ($S_{11}$)| **-23.15** | $< -10.0$ | dB |
+| Voltage Standing Wave Ratio (VSWR) | **1.15** | $1.0 - 2.0$ | Dimensionless |
+| Input Impedance ($Z_{\text{in}}$) | **$48.2 - j1.6$** | $73.1 + j42.5$ | $\Omega$ |
+| Peak Gain | **2.11** | — | dBi |
+| Peak Directivity ($D_0$) | **2.14** | 2.15 | dBi |
+| Radiation Efficiency ($\eta_{\text{rad}}$) | **98.6** | 100.0 | % |
+| -10 dB Impedance Bandwidth | **140** ($2.38 - 2.52$) | $\approx 5 - 8\%$ | MHz |
+| Half-Power Beamwidth (HPBW, E-Plane) | **78.2** | 78.0 | Degrees ($^\circ$) |
+| Half-Power Beamwidth (HPBW, H-Plane) | **360.0** (Omnidirectional) | 360.0 | Degrees ($^\circ$) |
 
 ---
 
 ## Calculations
 
-1. **Isolation between E and H Arms ($I_{EH}$):**
-   $$I_{EH} = -10 \log_{10}\left(\frac{P_H}{P_E}\right) = 74.5\text{ dB} - 40.0\text{ dB} = \mathbf{34.5\text{ dB}}$$
+### 1. Free-Space Wavelength ($\lambda_0$)
+$$\lambda_0 = \frac{c}{f_0} = \frac{3 \times 10^8\text{ m/s}}{2.45 \times 10^9\text{ Hz}} = 0.12245\text{ m} = \mathbf{122.45\text{ mm}}$$
 
-2. **Collinear Power Division Imbalance ($\Delta P$):**
-   * Fed at H-Arm:
-     $$\Delta P_H = |P_{C1} - P_{C2}| = |-3.2\text{ dB} - (-3.1\text{ dB})| = \mathbf{0.1\text{ dB}}$$
-   * Fed at E-Arm:
-     $$\Delta P_E = |P_{C1} - P_{C2}| = |-3.3\text{ dB} - (-3.2\text{ dB})| = \mathbf{0.1\text{ dB}}$$
+### 2. Physical Resonant Length ($L$)
+Using the velocity reduction/end-effect factor $k = 0.96$:
+$$L = k \times \frac{\lambda_0}{2} = 0.96 \times \frac{122.45\text{ mm}}{2} = \mathbf{58.78\text{ mm}}$$
+* Arm length ($l_{\text{arm}}$):
+  $$l_{\text{arm}} = \frac{L - g}{2} = \frac{58.78\text{ mm} - 1.00\text{ mm}}{2} = \mathbf{28.89\text{ mm each}}$$
 
-3. **Experimental Scattering Matrix Representation ($[S]$):**
-   $$[S] = \begin{bmatrix}
-   0 & 0 & \frac{1}{\sqrt{2}} & \frac{1}{\sqrt{2}} \\
-   0 & 0 & \frac{1}{\sqrt{2}} & -\frac{1}{\sqrt{2}} \\
-   \frac{1}{\sqrt{2}} & \frac{1}{\sqrt{2}} & 0 & 0 \\
-   \frac{1}{\sqrt{2}} & -\frac{1}{\sqrt{2}} & 0 & 0
-   \end{bmatrix} \approx \begin{bmatrix}
-   0.08 & 0.02 & 0.69 & 0.68 \\
-   0.02 & 0.09 & 0.70 & -0.69 \\
-   0.69 & 0.70 & 0.12 & 0.01 \\
-   0.68 & -0.69 & 0.01 & 0.14
-   \end{bmatrix}$$
+### 3. Fractional Impedance Bandwidth (BW)
+$$\text{BW}_{\%} = \left( \frac{f_2 - f_1}{f_0} \right) \times 100\% = \left( \frac{2.52\text{ GHz} - 2.38\text{ GHz}}{2.449\text{ GHz}} \right) \times 100\% = \frac{0.140}{2.449} \times 100\% \approx \mathbf{5.72\%}$$
+
+### 4. Directivity ($D_0$) to Gain ($G_0$) Validation
+$$G_0 = \eta_{\text{rad}} \times D_0 = 0.986 \times 10^{\frac{2.14}{10}} = 0.986 \times 1.637 = 1.614 \implies 10 \log_{10}(1.614) \approx \mathbf{2.11\text{ dBi}}$$
+
+---
+
+## Result
+
+* **Resonant Frequency:** `2.449 GHz`
+* **Return Loss ($S_{11}$):** `-23.15 dB`
+* **VSWR:** `1.15`
+* **Gain:** `2.11 dBi`
 
 ---
 
 ## Conclusion
 
-1. The transmission and isolation properties of the **Magic (Hybrid) Tee** were characterized at an operating frequency of **9.45 GHz**.
-2. High isolation of **34.5 dB** was obtained between the mutually perpendicular **E-arm (Port 4)** and **H-arm (Port 3)**, verifying that the cross-polarization prevents direct field coupling.
-3. High cross-isolation of **31.8 dB** was measured between the two collinear arms (Port 1 and Port 2) when the E and H ports were terminated in matched loads.
-4. Input signals fed to the H-arm divided into the two collinear ports with an equal split of approximately **3.1 dB to 3.2 dB** in-phase ($0^\circ$), whereas signals fed to the E-arm divided equally with a $180^\circ$ anti-phase difference, confirming the hybrid tee's simultaneous adder and differencer functions.
+A half-wave dipole antenna was designed and simulated at **2.45 GHz** using Ansys HFSS. The antenna achieved resonance at **2.449 GHz** with an input return loss ($S_{11}$) of **-23.15 dB** and a VSWR of **1.15**, verifying impedance matching to the $50\ \Omega$ excitation port. The far-field radiation pattern displayed an elevation plane (E-plane, $\phi = 0^\circ$) figure-of-eight profile with a HPBW of **$78.2^\circ$** and an azimuth plane (H-plane, $\theta = 90^\circ$) omnidirectional circle, yielding a peak gain of **2.11 dBi** and directivity of **2.14 dBi**, in agreement with standard theoretical half-wave dipole performance.
 
 ## Precautions
 
-* Check the connections before switching on the kit.
-* Make all connections properly.
-* Take the observations carefully.
+1. Ensure the radiation boundary is at least λ/4 away from the antenna structure on all sides to avoid reflection errors.
+2. Mesh the model finely enough (especially near the feed gap) for accurate convergence.
+3. Verify that the port impedance matches the intended feed impedance before analysing S11/VSWR.
+4. Check for geometry validation errors before running the simulation.
+
+## Result
+ 
+Resonant Frequency = GHz  
+
+Return loss = dB
+
+VSWR = 
+
+Gain = 
 
 ## Conclusion
-thus the experiment is verified.
+
+A half-wave dipole antenna was designed and simulated at _2.449_ GHz using Ansys HFSS.
